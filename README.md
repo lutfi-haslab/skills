@@ -15,24 +15,43 @@ Each skill uses the `SKILL.md` directory convention, so it can be installed in C
 | `rn-swiftui-module-port` | Mobile development | Port React Native modules to the Project iOS SwiftUI architecture. |
 | `rn-jetpack-compose-module-port` | Mobile development | Port React Native modules to the Inagov Android Jetpack Compose architecture. |
 
-### Curated (external — linked, not vendored)
+### Vendored from [Matt Pocock](https://github.com/mattpocock/skills) (with attribution)
 
-Not copied into this repo. Installed on demand from source; manifest is [`curated-skills.yaml`](./curated-skills.yaml).
+All skills below are vendored in this repo (copied, not fetched on install) and include an attribution `README.md` per skill. Original author: **Matt Pocock** · Source: [`mattpocock/skills`](https://github.com/mattpocock/skills) · License: MIT.
 
 | Skill | Category | Purpose | Source |
 | --- | --- | --- | --- |
-| `grill-me` | Productivity | A relentless interview to sharpen a plan or design (`/grilling`). | [`mattpocock/skills`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) `skills/productivity/grill-me @ main` (MIT) |
+| `grill-me` | Productivity | A relentless interview to sharpen a plan or design (`/grilling`). | [`mattpocock/skills`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) `skills/productivity/grill-me @ main` |
+| `handoff` | Productivity | Compact the current conversation into a handoff document for another agent to pick up. | [`mattpocock/skills`](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff) `skills/productivity/handoff @ main` |
+| `find-skill` | Engineering | Ask which skill or flow fits your situation — a router over the skills in this repo (aliased from `ask-matt`). | [`mattpocock/skills`](https://github.com/mattpocock/skills/tree/main/skills/engineering/ask-matt) `skills/engineering/ask-matt @ main` |
+| `code-review` | Engineering | Review changes since a fixed point along two axes — Standards and Spec — via parallel sub-agents. | [`mattpocock/skills`](https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review) `skills/engineering/code-review @ main` |
+| `codebase-design` | Engineering | Shared vocabulary for designing deep modules — find deepening opportunities and place seams. | [`mattpocock/skills`](https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design) `skills/engineering/codebase-design @ main` |
+| `teach` | Productivity | Teach a concept interactively across multiple turns. | [`mattpocock/skills`](https://github.com/mattpocock/skills/tree/main/skills/productivity/teach) `skills/productivity/teach @ main` |
+| `to-questionnaire` | Productivity | Turn a topic into a structured questionnaire. | [`mattpocock/skills`](https://github.com/mattpocock/skills/tree/main/skills/productivity/to-questionnaire) `skills/productivity/to-questionnaire @ main` |
+| `writing-for-agents` | Productivity | Reference for writing documents agents consume — skills, AGENTS.md, pointed-at docs. | [`mattpocock/skills`](https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-for-agents) `skills/productivity/writing-for-agents @ main` |
+| `wait-what` | Productivity | Fire when a message doesn't land — the agent re-pitches with missing context. | [`mattpocock/skills`](https://github.com/mattpocock/skills/tree/main/skills/productivity/wait-what) `skills/productivity/wait-what @ main` |
+| `to-spec` | Engineering | Turn the current conversation into a spec and publish it to the issue tracker. | [`mattpocock/skills`](https://github.com/mattpocock/skills/tree/main/skills/engineering/to-spec) `skills/engineering/to-spec @ main` |
+| `research` | Engineering | Deep research workflow — gather API facts or delegate legwork to a background agent. | [`mattpocock/skills`](https://github.com/mattpocock/skills/tree/main/skills/engineering/research) `skills/engineering/research @ main` |
 
-> `grill-me` source declaration:
-> ```yaml
-> - name: grill-me
->   source:
->     type: git
->     repository: https://github.com/mattpocock/skills.git
->     path: skills/productivity/grill-me
->     ref: main
-> ```
-> Full manifest with license/homepage/invocation: [`curated-skills.yaml`](./curated-skills.yaml).
+> Each vendored skill contains `SKILL.md` + `README.md` with full provenance (author, repository, original path, source link). See e.g. `grill-me/README.md`, `code-review/README.md`.
+
+## References & Credits
+
+- **Original author:** [Matt Pocock](https://github.com/mattpocock) — [`mattpocock/skills`](https://github.com/mattpocock/skills) (MIT). Newsletter: <https://www.aihero.dev/s/skills-newsletter>.
+- **Upstream skills referenced above:** `skills/productivity/grill-me`, `skills/productivity/handoff`, `skills/engineering/ask-matt` (vendored here as `find-skill`), `skills/engineering/code-review`, `skills/engineering/codebase-design`, `skills/productivity/teach`, `skills/productivity/to-questionnaire`, `skills/productivity/writing-for-agents`, `skills/productivity/wait-what`, `skills/engineering/to-spec`, `skills/engineering/research`.
+- Per-skill attribution lives in each skill's `README.md`:
+  ```md
+  # Grill Me
+  This skill is included in this repository from the original work by
+  Matt Pocock.
+  ## Original Source
+  - Author: Matt Pocock
+  - Repository: https://github.com/mattpocock/skills
+  - Original Skill: `skills/productivity/grill-me`
+  - Source: https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me
+  ```
+- If you vendor additional Matt Pocock skills, copy the skill directory and add the same `README.md` template (Author / Repository / Original Skill / Source / Attribution / Modifications). Please keep original names, links, and MIT license notice intact.
+- `find-skill` is an alias in this collection — upstream name is `ask-matt`.
 
 ## Installation
 
@@ -40,35 +59,36 @@ Not copied into this repo. Installed on demand from source; manifest is [`curate
 
 No clone needed. Picks skills, agents, and scope (global vs project) interactively. Supports 76+ agents.
 
-**First-party (this repo):**
+**First-party + vendored (this repo):**
 
 ```bash
 npx skills add lutfi-haslab/skills
 ```
 
-You'll be prompted to select skills (`rn-*`), agents (Amp, Codex, Claude Code, Cursor, OpenCode, etc.), and scope (Global `~/.agents/skills/` vs project-local).
+You'll be prompted to select skills (`rn-*`, `grill-me`, `handoff`, `find-skill`, `code-review`, `codebase-design`, `teach`, etc.), agents (Amp, Codex, Claude Code, Cursor, OpenCode, etc.), and scope (Global `~/.agents/skills/` vs project-local).
 
-**Curated — install directly from source (no haslab needed):**
+**Upstream directly (no haslab needed):**
 
 ```bash
 npx skills add mattpocock/skills
-# then pick grill-me in the picker
+# then pick grill-me, code-review, etc. in the picker
 ```
 
 > Requires Node.js 18+. Uses [`skills`](https://github.com/vercel/skills) (1.5+).
 
 ### Option 2 — `install.sh` one-liner (non-interactive, CI-friendly)
 
-No clone needed. Good for scripts, dotfiles, and CI. Handles both first-party and curated (curated is fetched from source on demand, not vendored).
+No clone needed. Good for scripts, dotfiles, and CI. All skills in this repo are vendored, so no network fetch of curated sources is needed.
 
 ```bash
-# all first-party → ~/.agents/skills (default, works for Codex/Claude/OpenCode via compat)
+# all skills → ~/.agents/skills (default, works for Codex/Claude/OpenCode via compat)
 curl -fsSL https://raw.githubusercontent.com/lutfi-haslab/skills/main/install.sh | bash
 
-# curated grill-me
+# specific skills
 curl -fsSL https://raw.githubusercontent.com/lutfi-haslab/skills/main/install.sh | bash -s -- --skill grill-me --agents
+curl -fsSL https://raw.githubusercontent.com/lutfi-haslab/skills/main/install.sh | bash -s -- --skill code-review --skill codebase-design --agents
 
-# mix first-party + curated → all agents
+# mix first-party + vendored → all agents
 curl -fsSL https://raw.githubusercontent.com/lutfi-haslab/skills/main/install.sh | bash -s -- --skill rn-swiftui-module-port --skill grill-me --all
 
 # pick destination
@@ -100,8 +120,6 @@ git clone https://github.com/lutfi-haslab/skills.git ~/haslab-skills
 
 ### Option 3 — Manual (clone + copy)
 
-First-party only. Curated skills are not vendored, so install them via Option 1 or 2 above.
-
 ```bash
 git clone https://github.com/lutfi-haslab/skills.git ~/haslab-skills
 ```
@@ -113,6 +131,7 @@ Replace `rn-*` with a single skill directory when only one is needed.
 ```bash
 mkdir -p ~/.codex/skills
 cp -R ~/haslab-skills/rn-* ~/.codex/skills/
+cp -R ~/haslab-skills/grill-me ~/haslab-skills/handoff ~/haslab-skills/find-skill ~/haslab-skills/code-review ~/haslab-skills/codebase-design ~/.codex/skills/
 ```
 
 Restart Codex or start a new task. Invoke with `$rn-swiftui-module-port` or `$rn-jetpack-compose-module-port`; Codex can also select it automatically.
@@ -124,15 +143,17 @@ Project-only: copy to `.codex/skills/` if the project configures it.
 ```bash
 mkdir -p ~/.claude/skills
 cp -R ~/haslab-skills/rn-* ~/.claude/skills/
+cp -R ~/haslab-skills/grill-me ~/haslab-skills/handoff ~/haslab-skills/code-review ~/.claude/skills/
 ```
 
-Invoke as `/rn-swiftui-module-port` or `/rn-jetpack-compose-module-port`.
+Invoke as `/rn-swiftui-module-port` or `/rn-jetpack-compose-module-port`, `/grilling` (grill-me), `/code-review`, etc.
 
 Project-only:
 
 ```bash
 mkdir -p .claude/skills
 cp -R ~/haslab-skills/rn-* .claude/skills/
+cp -R ~/haslab-skills/grill-me .claude/skills/
 ```
 
 **OpenCode** — global:
@@ -140,6 +161,7 @@ cp -R ~/haslab-skills/rn-* .claude/skills/
 ```bash
 mkdir -p ~/.config/opencode/skills
 cp -R ~/haslab-skills/rn-* ~/.config/opencode/skills/
+cp -R ~/haslab-skills/grill-me ~/.config/opencode/skills/
 ```
 
 Per project:
@@ -156,36 +178,19 @@ OpenCode also recognizes `.claude/skills/` and `.agents/skills/`, so one shared 
 ```bash
 mkdir -p ~/.agents/skills
 cp -R ~/haslab-skills/rn-* ~/.agents/skills/
+cp -R ~/haslab-skills/grill-me ~/haslab-skills/handoff ~/haslab-skills/find-skill ~/haslab-skills/code-review ~/haslab-skills/codebase-design ~/haslab-skills/teach ~/haslab-skills/to-questionnaire ~/haslab-skills/writing-for-agents ~/haslab-skills/wait-what ~/haslab-skills/to-spec ~/haslab-skills/research ~/.agents/skills/
 ```
 
 For project-local use, copy to `.agents/skills/` at the repository root when supported.
-
-## Curated skills — how it works
-
-- This repo **does not vendor** curated skills. `grill-me` stays in `mattpocock/skills`.
-- The link is declared in [`curated-skills.yaml`](./curated-skills.yaml) in the format you suggested:
-  ```yaml
-  - name: grill-me
-    source:
-      type: git
-      repository: https://github.com/mattpocock/skills.git
-      path: skills/productivity/grill-me
-      ref: main
-  ```
-- `install.sh` reads that manifest (registry in the script, kept in sync) and `git clone --depth 1` the source at install time, then copies `skills/productivity/grill-me` to the chosen target (`~/.agents/skills/grill-me`, etc.). No local copy is committed.
-- `npx skills add mattpocock/skills` does the same directly from the source repo — no haslab involvement needed.
-
-To add another curated skill, append to `curated-skills.yaml` and add its `case` in `install.sh` (`is_curated` / `curated_repo` / `curated_path` / `curated_ref` / `CURATED_SKILLS`). Then document it in the table above.
 
 ## Update or uninstall
 
 **If installed via `npx skills`:**
 
 ```bash
-npx skills add lutfi-haslab/skills   # re-run to update first-party
-npx skills add mattpocock/skills     # re-run to update grill-me
+npx skills add lutfi-haslab/skills   # re-run to update
 # or remove manually, e.g.:
-rm -rf ~/.agents/skills/rn-swiftui-module-port ~/.agents/skills/rn-jetpack-compose-module-port ~/.agents/skills/grill-me
+rm -rf ~/.agents/skills/rn-swiftui-module-port ~/.agents/skills/rn-jetpack-compose-module-port ~/.agents/skills/grill-me ~/.agents/skills/handoff ~/.agents/skills/find-skill ~/.agents/skills/code-review
 ```
 
 **If installed via `install.sh`:**

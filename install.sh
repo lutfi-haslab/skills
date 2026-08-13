@@ -10,10 +10,10 @@ set -euo pipefail
 #   npx skills add lutfi-haslab/skills   # alternative for first-party skills (interactive)
 
 REPO="https://github.com/lutfi-haslab/skills.git"
-AVAILABLE_SKILLS=("rn-swiftui-module-port" "rn-jetpack-compose-module-port")
+AVAILABLE_SKILLS=("rn-swiftui-module-port" "rn-jetpack-compose-module-port" "grill-me" "handoff" "find-skill" "code-review" "codebase-design" "teach" "to-questionnaire" "writing-for-agents" "wait-what" "to-spec" "research")
 # Curated external skills — not vendored, fetched from source on demand.
-# See curated-skills.yaml for manifest. Add new entries there + update the maps below.
-CURATED_SKILLS=("grill-me")
+# See curated-skills.yaml for manifest (currently empty — all Matt Pocock skills are vendored above).
+CURATED_SKILLS=()
 
 # destinations
 DEST_CODEX="$HOME/.codex/skills"
@@ -36,32 +36,13 @@ warn()  { printf "\033[1;33m%s\033[0m\n" "$*"; }
 err()   { printf "\033[1;31m%s\033[0m\n" "$*" >&2; }
 
 # --- curated registry (keep in sync with curated-skills.yaml) ---
-is_curated() {
-  case "$1" in
-    grill-me) return 0 ;;
-    *) return 1 ;;
-  esac
-}
-curated_repo() {
-  case "$1" in
-    grill-me) echo "https://github.com/mattpocock/skills.git" ;;
-  esac
-}
-curated_path() {
-  case "$1" in
-    grill-me) echo "skills/productivity/grill-me" ;;
-  esac
-}
-curated_ref() {
-  case "$1" in
-    grill-me) echo "main" ;;
-  esac
-}
-curated_desc() {
-  case "$1" in
-    grill-me) echo "A relentless interview to sharpen a plan or design." ;;
-  esac
-}
+# Currently empty — all skills are vendored in AVAILABLE_SKILLS.
+# When adding a curated (non-vendored) skill, add its case here.
+is_curated() { return 1; }
+curated_repo() { echo ""; }
+curated_path() { echo ""; }
+curated_ref() { echo "main"; }
+curated_desc() { echo ""; }
 
 usage() {
   cat <<'EOF'
