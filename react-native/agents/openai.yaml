@@ -1,0 +1,4 @@
+interface:
+  display_name: "React Native Architecture"
+  short_description: "Build layered React Native features"
+  default_prompt: "Use $react-native to implement this React Native feature using the project architecture, shared Core infrastructure, typed navigation, and TanStack Query conventions."
