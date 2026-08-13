@@ -1,0 +1,16 @@
+# Curated external skills — NOT vendored in this repo
+# These are linked by reference and fetched from source on install.
+# Add new entries here and update README.md + install.sh CURATED_* maps.
+
+- name: grill-me
+  description: A relentless interview to sharpen a plan or design.
+  category: Productivity
+  source:
+    type: git
+    repository: https://github.com/mattpocock/skills.git
+    path: skills/productivity/grill-me
+    ref: main
+  license: MIT
+  author: mattpocock
+  homepage: https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me
+  invocation: /grilling
