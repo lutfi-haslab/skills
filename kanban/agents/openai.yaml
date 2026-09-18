@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kanban & Task Tracker"
+  short_description: "Manage project Kanban board and task tracking using .kanban/kanban.md"
+  default_prompt: "Use $kanban to inspect, update, move, or create project tasks in .kanban/kanban.md as single source of truth."

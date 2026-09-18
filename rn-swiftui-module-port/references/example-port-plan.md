@@ -17,18 +17,18 @@ Copy this file into `../obsidian-docs/target-ios-project/` from the `hasdev/work
 
 | Topic | Decision | Evidence/source | Owner | Status |
 | --- | --- | --- | --- | --- |
-| Architecture | `Feature folders + ObservableObject view model + service` | `target-ios-project/target-ios-project/Modules/Profile` | `<name>` | CONFIRMED |
-| Navigation | `ProfileRouter path inside ProfileRootView` | `target-ios-project/target-ios-project/Modules/Profile/Router/ProfileRouter.swift` | `<name>` | CONFIRMED |
-| Design system | `iDDS tokens and shared views` | `target-ios-project/target-ios-project/Core/Theme/Idds` | `<name>` | CONFIRMED |
+| Architecture | `Domain / Data / Presentation + @Observable ViewModel + AppContainer DI` | `target-ios-project/target-ios-project/Modules/Profile` | `<name>` | CONFIRMED |
+| Navigation | `State-driven NavigationStack + ProfileRoute + .profileNavigationDestinations(...)` | `target-ios-project/target-ios-project/Modules/Profile/Presentation/ProfileNavigation.swift` | `<name>` | CONFIRMED |
+| Design system | `IDDS tokens and primitives` | `target-ios-project/target-ios-project/Core/Theme/Idds` | `<name>` | CONFIRMED |
 
 ## Port items
 
 | ID | Slice | RN evidence | SwiftUI destination | Dependencies | Status | Verification evidence |
 | --- | --- | --- | --- | --- | --- | --- |
-| P01 | Model and API contract | `master/src/modules/Profile/<source>` | `target-ios-project/target-ios-project/Modules/Profile/Model` | — | PENDING | — |
-| P02 | Feature state and loading/error mapping | `master/src/modules/Profile/<source>` | `target-ios-project/target-ios-project/Modules/Profile/ViewModel` | P01 | PENDING | — |
-| P03 | Reusable row/card | `master/src/modules/Profile/<source>` | `target-ios-project/target-ios-project/Modules/Profile/View` | P01 | PENDING | — |
-| P04 | Main screen and navigation | `master/src/modules/Profile/<source>` | `target-ios-project/target-ios-project/Modules/Profile/View` | P02, P03 | PENDING | — |
+| P01 | Domain models, API contracts & scoped routes | `master/src/modules/Profile/<source>` | `target-ios-project/target-ios-project/Modules/Profile/Domain/` | — | PENDING | — |
+| P02 | Repository / Service & DI registration | `master/src/modules/Profile/<source>` | `target-ios-project/target-ios-project/Modules/Profile/Data/` & `AppContainer` | P01 | PENDING | — |
+| P03 | @Observable ViewModel & state handling | `master/src/modules/Profile/<source>` | `target-ios-project/target-ios-project/Modules/Profile/Presentation/ProfileViewModel.swift` | P01, P02 | PENDING | — |
+| P04 | Presentation views, IDDS components & navigation | `master/src/modules/Profile/<source>` | `target-ios-project/target-ios-project/Modules/Profile/Presentation/` | P03 | PENDING | — |
 
 ## Parity checklist per item
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "INA Digital Design System (IDDS)"
+  short_description: "Guide and component library for IDDS design tokens, React, Vue, and Vanilla styles"
+  default_prompt: "Use $idds to reference design tokens, UI components, typography, colors, and styling rules for INA Digital Design System."

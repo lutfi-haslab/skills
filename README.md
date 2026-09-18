@@ -12,6 +12,8 @@ Each skill uses the `SKILL.md` directory convention, so it can be installed in C
 
 | Skill | Category | Purpose |
 | --- | --- | --- |
+| `idds` | Design System & UI | Guide and reference for INA Digital Design System (tokens, colors, typography, React, Vue, Vanilla styles). |
+| `kanban` | Project Management | Manage project Kanban board and task tracker using `.kanban/kanban.md` as single source of truth. |
 | `rn-swiftui-module-port` | Mobile development | Port React Native modules to the Project iOS SwiftUI architecture. |
 | `rn-jetpack-compose-module-port` | Mobile development | Port React Native modules to the Inagov Android Jetpack Compose architecture. |
 

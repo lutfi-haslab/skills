@@ -10,7 +10,7 @@ set -euo pipefail
 #   npx skills add lutfi-haslab/skills   # alternative for first-party skills (interactive)
 
 REPO="https://github.com/lutfi-haslab/skills.git"
-AVAILABLE_SKILLS=("rn-swiftui-module-port" "rn-jetpack-compose-module-port" "grill-me" "handoff" "find-skill" "code-review" "codebase-design" "teach" "to-questionnaire" "writing-for-agents" "wait-what" "to-spec" "research")
+AVAILABLE_SKILLS=("idds" "kanban" "rn-swiftui-module-port" "rn-jetpack-compose-module-port" "grill-me" "handoff" "find-skill" "code-review" "codebase-design" "teach" "to-questionnaire" "writing-for-agents" "wait-what" "to-spec" "research")
 # Curated external skills — not vendored, fetched from source on demand.
 # See curated-skills.yaml for manifest (currently empty — all Matt Pocock skills are vendored above).
 CURATED_SKILLS=()
@@ -115,10 +115,14 @@ list_skills() {
   for s in "${AVAILABLE_SKILLS[@]}"; do echo "  - $s"; done
   echo ""
   echo "Curated external skills (fetched from source, see curated-skills.yaml):"
-  for s in "${CURATED_SKILLS[@]}"; do
-    echo "  - $s — $(curated_desc "$s")"
-    echo "    source: $(curated_repo "$s") @ $(curated_ref "$s") / $(curated_path "$s")"
-  done
+  if [ ${#CURATED_SKILLS[@]} -gt 0 ]; then
+    for s in "${CURATED_SKILLS[@]}"; do
+      echo "  - $s — $(curated_desc "$s")"
+      echo "    source: $(curated_repo "$s") @ $(curated_ref "$s") / $(curated_path "$s")"
+    done
+  else
+    echo "  (none)"
+  fi
 }
 
 # --- parse args ---
@@ -255,6 +259,7 @@ fi
 cleanup() {
   [[ "$CLEANUP_SOURCE" == true && -n "${SOURCE_DIR:-}" ]] && rm -rf "$SOURCE_DIR"
   [[ -n "${CURATED_CACHE:-}" && -d "$CURATED_CACHE" ]] && rm -rf "$CURATED_CACHE"
+  return 0
 }
 trap cleanup EXIT
 
@@ -308,22 +313,24 @@ for target in "${TARGETS[@]}"; do
     done
   fi
   # curated
-  for idx in "${!VALID_CURATED[@]}"; do
-    skill="${VALID_CURATED[$idx]}"
-    src="${CURATED_SRC_DIRS[$idx]}"
-    dest="$target/$skill"
-    if [[ -z "$src" ]]; then
-      warn "Skipping $skill (fetch failed)"
-      continue
-    fi
-    if [[ "$DRY_RUN" == true ]]; then
-      echo "[dry-run] cp -R $src → $dest  (curated: $(curated_repo "$skill"))"
-    else
-      rm -rf "$dest"
-      cp -R "$src" "$dest"
-      ok "$skill → $dest (curated: $(curated_repo "$skill") @ $(curated_ref "$skill"))"
-    fi
-  done
+  if [[ ${#VALID_CURATED[@]:-0} -gt 0 ]]; then
+    for idx in "${!VALID_CURATED[@]}"; do
+      skill="${VALID_CURATED[$idx]}"
+      src="${CURATED_SRC_DIRS[$idx]}"
+      dest="$target/$skill"
+      if [[ -z "$src" ]]; then
+        warn "Skipping $skill (fetch failed)"
+        continue
+      fi
+      if [[ "$DRY_RUN" == true ]]; then
+        echo "[dry-run] cp -R $src → $dest  (curated: $(curated_repo "$skill"))"
+      else
+        rm -rf "$dest"
+        cp -R "$src" "$dest"
+        ok "$skill → $dest (curated: $(curated_repo "$skill") @ $(curated_ref "$skill"))"
+      fi
+    done
+  fi
 done
 
 echo ""
