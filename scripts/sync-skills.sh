@@ -27,6 +27,7 @@ TARGETS=(
   "$HOME/.pi/skills"
   "$HOME/.opencode/skills"
   "$HOME/.windsurf/skills"
+  "$HOME/.forge-ade/skills"
 )
 
 echo "Syncing ${#SKILLS[@]} skills from $REPO_DIR ..."
@@ -39,15 +40,5 @@ for target in "${TARGETS[@]}"; do
   done
   echo "✓ $target"
 done
-
-# Forge ADE: preserve default & project-hash folders, replace curated skills
-FORGE_TARGET="$HOME/.forge-ade/skills"
-mkdir -p "$FORGE_TARGET"
-rm -rf "$FORGE_TARGET/open-design" "$FORGE_TARGET/open-design-hyperframes" "$FORGE_TARGET/open-design-slides"
-for s in "${SKILLS[@]}"; do
-  rm -rf "$FORGE_TARGET/$s"
-  cp -R "$REPO_DIR/$s" "$FORGE_TARGET/"
-done
-echo "✓ $FORGE_TARGET (project folders preserved)"
 
 echo "Done! All agent skill directories are up to date."
