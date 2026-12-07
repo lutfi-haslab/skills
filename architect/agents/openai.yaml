@@ -1,0 +1,6 @@
+interface:
+  display_name: "Architect"
+  short_description: "Design data shapes, deep module boundaries, and technical RFCs before coding"
+  default_prompt: "Use $architect to design the data shape, module boundaries, or write a technical RFC."
+policy:
+  allow_implicit_invocation: false

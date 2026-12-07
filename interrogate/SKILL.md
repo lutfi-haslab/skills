@@ -1,27 +1,29 @@
 ---
 name: interrogate
-description: "Stress-test a plan, architecture, or requirement before writing code: surface hidden assumptions, one-way-door risks, and edge cases across Go, Systems, Mobile, and Blockchain."
+description: "Relentlessly stress-test a plan, feature request, or architecture before writing code: surface hidden assumptions, one-way-door risks, edge cases, and cross-platform parity gaps across Go, Systems, Mobile, and Blockchain."
 disable-model-invocation: true
 ---
 
 # Interrogate
 
-Relentlessly stress-test a plan or requirement until every ambiguity, hidden assumption, and one-way-door risk is resolved.
+Stress-test a plan or requirement until every ambiguity, hidden assumption, and one-way-door risk is resolved—**before** writing a single line of implementation code.
 
 ## 1. Read Context Before Asking
-- Inspect relevant files, `.kanban/kanban.md`, `GLOSSARY.md`, or `docs/adr/` first.
-- Never ask questions the codebase already answers.
+- Inspect relevant codebase files, `.kanban/kanban.md`, `GLOSSARY.md`, and `docs/adr/` first.
+- **Never ask questions the codebase already answers** (e.g., existing types, router setup, DB engine, or token conventions).
 
-## 2. Interrogate the Design Space
-Walk each unresolved branch one at a time (1–3 concise questions per turn):
-1. **Goal & Non-Goals**: What is the smallest useful outcome, and what is explicitly out of scope?
-2. **Data Shape & Contracts**: What are the exact types, IPC/API schemas, DB migrations, or smart contract ABIs?
-3. **One-Way Doors & Failure Modes**: What cannot be easily reverted (on-chain state, destructive schema changes, public protocol breaks)? What happens on timeout, race, or partial failure?
-4. **Cross-Platform Parity**: Does this require synchronized changes in Go/Wails/MyGO, React Native, Swift, Compose, or IDDS?
+## 2. Interrogate the Design Space (1–3 Questions Per Turn)
+Walk through unresolved branches systematically, keeping questions concise and concrete:
+1. **Goal & Non-Goals**: What is the smallest useful outcome? What is explicitly deferred or out of scope?
+2. **Data Shape & Contracts**: What are the exact types, API/gRPC payloads, Wails/MyGO IPC bindings, DB schemas, or smart contract ABIs?
+3. **Failure Modes & Edge Cases**: What happens on timeout, network drop, concurrent/race access, partial failure, or invalid input?
+4. **One-Way Doors**: Does this involve irreversible actions (on-chain deploy/storage layout, destructive DB migration, public protocol break, auth/crypto change)?
+5. **Cross-Platform & Design Parity**: Does this require synchronized updates across Go/Wails/MyGO, React Native, Swift, Jetpack Compose, or IDDS tokens?
 
 ## 3. Lock & Hand Off
-Once all branches are resolved, output a tight **Locked Spec**:
+Once all critical branches are resolved, output a tight **Locked Spec**:
 - **Goal** (1 sentence)
-- **Invariants & Contracts** (bullet list)
-- **Verification Gate** (exact test/build command)
-- Recommend next step: implement via `/lutfi-mode` or update `.kanban/kanban.md`.
+- **Invariants & Contracts** (bullet list of what must hold true)
+- **Out of Scope** (explicitly deferred items)
+- **Verification Gate** (exact test/build command to prove completion)
+- Recommend next step: `/architect` (if design/RFC needed), `/lutfi-mode` (to implement), or update `.kanban/kanban.md`.

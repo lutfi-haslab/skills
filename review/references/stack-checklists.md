@@ -24,6 +24,21 @@ Apply only the sections relevant to files modified in the diff.
 - **API & DB contracts**: Backward-compatible schema/payload changes (expand-and-contract for one-way doors); idempotency keys on mutating endpoints.
 - **Observability & failure modes**: Structured errors, bounded retries with backoff, no N+1 queries or unbounded memory buffering.
 
+## C / Rust / Offensive Security (Compiler, Runtime & FFI)
+- **Rust**: No `unwrap()`/`expect()` in production paths (propagate with `?` / typed errors); justify every `unsafe` block with an explicit safety invariant; avoid holding `MutexGuard` across `.await`; verify `cargo test` and `cargo clippy`.
+- **Memory & UB safety**: Bounds checks on slices/buffers, integer overflow/underflow checks, no use-after-free or dangling pointers across FFI boundaries; verify with `ASan`/`UBSan` or `miri` where applicable.
+- **Input & command boundaries**: Zero shell/command injection (use `execve`/arg arrays, never raw shell interpolation), canonicalize and jail file paths against path traversal.
+- **Cryptography & secrets**: Constant-time comparisons for MACs/signatures/tokens, zeroize sensitive key material, CSPRNG only.
+
+## Web Frontend (Vite, React, TypeScript)
+- **TypeScript**: Strict typing (`noImplicitAny`, discriminated unions over loose `string`/`any`); validate external API/env payloads at boundaries.
+- **React & State**: Clean `useEffect` dependencies and cleanup (abort controllers, timers, listeners); avoid derived state in effects; keep server state in TanStack Query/fetchers rather than duplicating in global stores.
+- **Vite & Security**: Never expose secrets in `VITE_*` env vars (they are bundled client-side); sanitize any raw HTML (`dangerouslySetInnerHTML`); check bundle/chunk impact for heavy imports.
+
+## Database & Migrations (PostgreSQL, SQLite, Redis)
+- **Migrations**: Expand-and-contract for one-way-door schema changes; avoid long table locks on large tables (`CONCURRENTLY` where supported).
+- **Queries & Transactions**: Parameterized queries only (zero SQL interpolation), bounded transactions, no N+1 queries in loops.
+
 ## Mobile (React Native, Swift/SwiftUI, Jetpack Compose) & IDDS
 - **React Native**: Clean `data/` / `presentation/` / `router/` separation; server state in TanStack Query, app state in Redux/local state; typed navigation params.
 - **Swift / SwiftUI**: Idiomatic Swift concurrency (`@MainActor` for UI updates, structured cancellation, no retain cycles in closures); behavior ported cleanly without React-style anti-patterns.

@@ -1,6 +1,6 @@
 interface:
   display_name: "Design Studio"
-  short_description: "Generic design studio for UI, Swiss 16-col Slides/PPTX, 60fps HTML/GSAP motion, and 3D"
-  default_prompt: "Use $design to craft clean, high-contrast UI, slides, motion, or 3D scenes."
+  short_description: "Anti-slop modern & futuristic design studio for UI, OpenDesign Slides, GSAP Motion, and Three.js 3D"
+  default_prompt: "Use $design to craft a clean, anti-slop, modern futuristic UI, slide deck, GSAP motion piece, or Three.js 3D scene."
 policy:
   allow_implicit_invocation: true

@@ -34,6 +34,9 @@ Keep these two axes strictly separate (run as parallel read-only subagents if su
 ## 3. Load Stack-Specific Checklists
 Read `references/stack-checklists.md` and apply **only** the sections matching the languages/frameworks touched in the diff:
 - **Golang (Backend, Wails, Native MyGO)**
+- **C / Rust / Offensive Security (Compiler, Runtime & FFI)**
+- **Web Frontend (Vite, React, TypeScript)**
+- **Database & Migrations (PostgreSQL, SQLite, Redis)**
 - **Blockchain & Smart Contracts**
 - **Systems & Full-Stack**
 - **Mobile (React Native, Swift/SwiftUI, Compose) & IDDS**

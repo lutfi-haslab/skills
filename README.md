@@ -29,7 +29,10 @@ Or use the local installer:
 | Skill | Invocation | Purpose |
 | --- | --- | --- |
 | `lutfi-mode` | User (`/lutfi-mode`) | Default engineering entry point: goal first, data shape, verification gate, zero slop. |
+| `architect` | User (`/architect`) | Design data shapes, deep module boundaries, and technical RFCs before coding. |
 | `interrogate` | User (`/interrogate`) | Stress-test plans, contracts, and one-way-door risks before writing code. |
+| `debug` | User (`/debug`) | Repro-first root-cause debugging and regression testing. |
+| `deslop` | User (`/deslop`) | Strip dead code, leftover logs, and redundant comments before review/commit. |
 | `change-request` | User (`/change-request`) | End-to-end CR workflow: grill scope delta, blast-radius & door audit, minimal diff, verify. |
 | `review` | User (`/review`) | Two-axis code/PR review (Spec & Blast Radius + Engineering/Security) with stack checklists. |
 | `handoff` | User (`/handoff`) | Crisp session handoff with verified state, files changed, risks, and next action. |

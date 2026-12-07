@@ -1,21 +1,28 @@
 ---
 name: handoff
-description: "Produce a crisp, zero-fluff session handoff: current state, exact files changed, verified vs. unverified checks, open risks, and next concrete action."
+description: "Produce a crisp, zero-fluff session handoff so another agent or future session can resume immediately: exact files changed, verified vs. unverified checks, open risks, and next concrete action."
 disable-model-invocation: true
 ---
 
 # Handoff
 
-Transfer context cleanly between sessions, phases, or agents without losing state or repeating work.
+Transfer context cleanly between sessions, phases (e.g., Discovery -> Implementation -> Review), or agents without losing state or repeating work.
 
-## 1. Gather Ground Truth
-Run quick read-only checks before writing:
+## 1. Gather Ground Truth First
+Run read-only checks before writing the handoff—never rely on memory:
 - `git status -s` and `git diff --stat`
-- `.kanban/kanban.md` (if present) for active card status
+- `git log -n 3 --oneline` (to confirm recent commits)
+- `.kanban/kanban.md` (if present) for active card status and acceptance criteria
 
-## 2. Output Format (Keep Under 25 Lines)
-- **Goal & Status**: 1-line summary (`In Progress` | `Blocked` | `Ready for Review`).
-- **Completed**: Bullet list of concrete changes with `path/to/file` references.
-- **Verification Observed**: Exact commands run and their real pass/fail output (explicitly mark anything *not* run).
-- **Open Risks / Decisions**: Unresolved blockers, one-way-door warnings, or pending user choices.
-- **Next Action**: The exact first command or step the next session should take.
+## 2. Handoff Structure
+Keep the handoff concise, factual, and scannable:
+- **Goal & Status**: 1-line summary + status (`In Progress` | `Blocked` | `Ready for Review`).
+- **Completed**: Bullet list of concrete changes with exact `path/to/file` references and key decisions made.
+- **Verification Observed**:
+  - **Passed**: Exact commands run and observed pass counts/results.
+  - **Not Run / Failed**: Explicitly list anything not yet verified or currently failing.
+- **Open Risks & Decisions**: Unresolved blockers, one-way-door warnings, or questions waiting on the user.
+- **Next Action**: The exact first command, file, or skill (`/lutfi-mode`, `/review`, `/commit`) the next session should execute.
+
+## 3. Optional Persistence
+- If `.kanban/kanban.md` is used in the repo, update the active card's status/notes so the board stays the single source of truth.

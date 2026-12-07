@@ -17,9 +17,11 @@ Default entry point for any non-trivial engineering task. Combines **Poteto Stac
 
 ## Routing & Playbooks
 Match the task to a playbook in `references/playbooks.md` and copy its steps into your active task list:
-- **New feature / module** -> `Feature` playbook (grill if unclear -> data shape -> TDD vertical slice -> `/review`).
-- **Bug / race / crash / perf issue** -> `Bug & Forensics` playbook (repro first -> isolate -> fix -> regression test).
+- **New feature / module** -> `Feature` playbook (grill if unclear -> `/architect` -> TDD vertical slice -> `/deslop` -> `/review`).
+- **System architecture / RFC** -> delegate to `/architect`.
+- **Bug / race / crash / perf issue** -> delegate to `/debug` (`Bug & Forensics` playbook).
 - **Mid-flight or post-spec requirement change** -> delegate to `/change-request`.
+- **Diff cleanup before review/commit** -> delegate to `/deslop`.
 - **Branch, diff, or PR audit** -> delegate to `/review`.
 - **Smart contract / protocol / on-chain change** -> `Blockchain & Invariants` playbook (threat model -> invariants/fuzz -> zero-trust review).
 - **Cross-platform mobile or desktop port** -> `Port & Parity` playbook (RN/Swift/Compose or Wails/MyGO behavior + UI parity).

@@ -1,0 +1,46 @@
+name: Validate Skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate SKILL.md frontmatter and openai.yaml
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys, yaml
+
+          errors = []
+          for skill_md in sorted(pathlib.Path(".").glob("*/SKILL.md")):
+              text = skill_md.read_text(encoding="utf-8")
+              if not text.startswith("---\n"):
+                  errors.append(f"{skill_md}: missing YAML frontmatter")
+                  continue
+              parts = text.split("---\n", 2)
+              if len(parts) < 3:
+                  errors.append(f"{skill_md}: unclosed YAML frontmatter")
+                  continue
+              try:
+                  data = yaml.safe_load(parts[1])
+                  if not isinstance(data, dict) or not data.get("name") or not data.get("description"):
+                      errors.append(f"{skill_md}: frontmatter must define 'name' and 'description'")
+              except Exception as exc:
+                  errors.append(f"{skill_md}: invalid YAML ({exc})")
+
+              openai_yaml = skill_md.parent / "agents" / "openai.yaml"
+              if openai_yaml.exists():
+                  try:
+                      yaml.safe_load(openai_yaml.read_text(encoding="utf-8"))
+                  except Exception as exc:
+                      errors.append(f"{openai_yaml}: invalid YAML ({exc})")
+
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print("All skills validated successfully.")
+          PY
