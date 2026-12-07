@@ -1,0 +1,6 @@
+interface:
+  display_name: "Create Skill"
+  short_description: "Author lean, validated first-party skills for lutfi-haslab/skills"
+  default_prompt: "Use $create-skill to design and scaffold a new first-party skill."
+policy:
+  allow_implicit_invocation: false

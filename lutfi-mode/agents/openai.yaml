@@ -1,0 +1,6 @@
+interface:
+  display_name: "Lutfi Mode"
+  short_description: "High-rigor engineering mode (Poteto playbooks + Matt Pocock fundamentals) for Go, Systems, Mobile, and Blockchain"
+  default_prompt: "Use $lutfi-mode to execute this engineering task with strict verification, clean architecture, and zero slop."
+policy:
+  allow_implicit_invocation: false

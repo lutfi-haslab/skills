@@ -1,4 +1,0 @@
-interface:
-  display_name: "RN to Compose Module Port"
-  short_description: "Port React Native modules to Project Compose"
-  default_prompt: "Use $rn-jetpack-compose-module-port to audit, plan, and port this React Native feature to the Project Android Jetpack Compose architecture."

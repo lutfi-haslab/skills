@@ -1,4 +1,0 @@
-interface:
-  display_name: "RN to SwiftUI Module Port"
-  short_description: "Plan and port React Native modules to SwiftUI"
-  default_prompt: "Use $rn-swiftui-module-port to audit, plan, and port this React Native feature to the target SwiftUI architecture."

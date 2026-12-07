@@ -1,0 +1,6 @@
+interface:
+  display_name: "Design Studio"
+  short_description: "Generic design studio for UI, Swiss 16-col Slides/PPTX, 60fps HTML/GSAP motion, and 3D"
+  default_prompt: "Use $design to craft clean, high-contrast UI, slides, motion, or 3D scenes."
+policy:
+  allow_implicit_invocation: true

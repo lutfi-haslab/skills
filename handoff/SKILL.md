@@ -1,16 +1,21 @@
 ---
 name: handoff
-description: Compact the current conversation into a handoff document for another agent to pick up.
-argument-hint: "What will the next session be used for?"
+description: "Produce a crisp, zero-fluff session handoff: current state, exact files changed, verified vs. unverified checks, open risks, and next concrete action."
 disable-model-invocation: true
 ---
 
-Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to the temporary directory of the user's OS - not the current workspace.
+# Handoff
 
-Include a "suggested skills" section in the document, which suggests skills that the agent should invoke.
+Transfer context cleanly between sessions, phases, or agents without losing state or repeating work.
 
-Do not duplicate content already captured in other artifacts (specs, plans, ADRs, issues, commits, diffs). Reference them by path or URL instead.
+## 1. Gather Ground Truth
+Run quick read-only checks before writing:
+- `git status -s` and `git diff --stat`
+- `.kanban/kanban.md` (if present) for active card status
 
-Redact any sensitive information, such as API keys, passwords, or personally identifiable information.
-
-If the user passed arguments, treat them as a description of what the next session will focus on and tailor the doc accordingly.
+## 2. Output Format (Keep Under 25 Lines)
+- **Goal & Status**: 1-line summary (`In Progress` | `Blocked` | `Ready for Review`).
+- **Completed**: Bullet list of concrete changes with `path/to/file` references.
+- **Verification Observed**: Exact commands run and their real pass/fail output (explicitly mark anything *not* run).
+- **Open Risks / Decisions**: Unresolved blockers, one-way-door warnings, or pending user choices.
+- **Next Action**: The exact first command or step the next session should take.

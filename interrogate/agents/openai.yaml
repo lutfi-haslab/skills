@@ -1,0 +1,6 @@
+interface:
+  display_name: "Interrogate"
+  short_description: "Stress-test plans, contracts, and one-way-door risks before writing code"
+  default_prompt: "Use $interrogate to stress-test this plan and resolve ambiguities before coding."
+policy:
+  allow_implicit_invocation: false
