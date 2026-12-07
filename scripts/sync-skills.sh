@@ -21,6 +21,7 @@ SKILLS=(
 TARGETS=(
   "$HOME/.agents/skills"
   "$HOME/.gemini/antigravity-cli/skills"
+  "$HOME/.gemini/config/skills"
   "$HOME/.claude/skills"
   "$HOME/.codex/skills"
   "$HOME/.omp/skills"
