@@ -1,0 +1,34 @@
+{
+  "provider": "deepseek",
+  "tiers": {
+    "fast": {
+      "model": "<your-deepseek-fast-or-chat-model>",
+      "capability": "non_thinking",
+      "temperature": 0.1,
+      "max_tokens": 4096,
+      "timeout_ms": 60000
+    },
+    "reasoning": {
+      "model": "<your-deepseek-reasoning-model>",
+      "capability": "thinking_dedicated",
+      "strip_sampling_params": true,
+      "thinking_budget_param": {
+        "enabled": false,
+        "key": "reasoning_effort",
+        "value": "medium"
+      },
+      "max_tokens": 16384,
+      "timeout_ms": 300000,
+      "preserve_reasoning_in_tool_loop": true,
+      "strip_reasoning_on_new_user_turn": true
+    }
+  },
+  "guardrails": {
+    "default_max_steps": 5,
+    "default_max_tool_calls": 8,
+    "max_identical_error_retries": 2,
+    "on_limit_exceeded": "force_final_answer",
+    "json_repair_max_retries": 1,
+    "json_repair_tier": "fast"
+  }
+}

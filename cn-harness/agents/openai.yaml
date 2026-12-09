@@ -1,0 +1,6 @@
+interface:
+  display_name: "CN Model Harness"
+  short_description: "General anti-overthinking guardrails and capability routing for Chinese LLMs (Qwen, Kimi, MiniMax, Doubao, DeepSeek, GLM)"
+  default_prompt: "Apply $cn-harness: route by capability, offload math/parsing to scripts, and hard-stop on verified output."
+policy:
+  allow_implicit_invocation: true

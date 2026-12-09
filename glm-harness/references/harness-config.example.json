@@ -1,0 +1,34 @@
+{
+  "provider": "glm",
+  "tiers": {
+    "fast": {
+      "model": "<your-glm-fast-or-flash-model>",
+      "thinking_control_mode": "effort_only",
+      "effort": "low",
+      "max_tokens": 4096,
+      "timeout_ms": 60000
+    },
+    "reasoning": {
+      "model": "<your-glm-reasoning-model>",
+      "thinking_control_mode": "effort_only",
+      "effort": "high",
+      "max_tokens": 16384,
+      "timeout_ms": 600000,
+      "preserve_reasoning_in_active_task": true,
+      "clear_thinking_on_task_switch": true
+    }
+  },
+  "compaction": {
+    "trigger_prompt_token_ratio": 0.55,
+    "summarizer_tier": "fast",
+    "drop_stale_reasoning_content": true
+  },
+  "guardrails": {
+    "default_max_steps": 5,
+    "default_max_tool_calls": 8,
+    "max_identical_error_retries": 2,
+    "on_limit_exceeded": "force_final_answer",
+    "json_repair_max_retries": 1,
+    "json_repair_tier": "fast"
+  }
+}

@@ -5,13 +5,15 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SKILLS=(
   architect
   change-request
+  cn-harness
   commit
   create-skill
   debug
+  deepseek-harness
   design
   deslop
+  glm-harness
   handoff
-  harness-optimizer
   idds
   interrogate
   kanban

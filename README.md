@@ -38,7 +38,9 @@ Or use the local installer:
 | `handoff` | User (`/handoff`) | Crisp session handoff with verified state, files changed, risks, and next action. |
 | `commit` | User (`/commit`) | Clean Conventional Commits without any `Co-authored-by` or AI trailers. |
 | `create-skill` | User (`/create-skill`) | Author or refactor lean, composable skills with anti-bloat gates and Codex metadata. |
-| `harness-optimizer` | User (`/harness-optimizer`) | Thin execution harness & anti-overthinking skill patterns for DeepSeek, GLM, and Gemini. |
+| `deepseek-harness` | Model / User | Version-agnostic DeepSeek guardrails, `reasoning_content` tool-loop rules, and adapter config. |
+| `glm-harness` | Model / User | Version-agnostic Zhipu GLM guardrails, `thinking_control_mode` rules, and compaction. |
+| `cn-harness` | Model / User | General anti-overthinking harness for Chinese LLMs (Qwen, Kimi, MiniMax, Doubao, DeepSeek, GLM). |
 | `design` | Model / User | Generic design studio: UI, Swiss 16-col Slides, 60fps HTML/GSAP motion, 3D. |
 | `idds` | Model | INA Digital Design System (IDDS) tokens, colors, typography, and component rules. |
 | `kanban` | Model / User | Manage project Kanban board and task tracker using `.kanban/kanban.md`. |

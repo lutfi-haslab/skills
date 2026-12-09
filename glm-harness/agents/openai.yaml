@@ -1,0 +1,6 @@
+interface:
+  display_name: "GLM Harness"
+  short_description: "Version-agnostic Zhipu GLM guardrails, thinking_control_mode rules, and compaction"
+  default_prompt: "Apply $glm-harness: enforce strict scope, trust verified tools, and avoid thinking-token blowups."
+policy:
+  allow_implicit_invocation: true

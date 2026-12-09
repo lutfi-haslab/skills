@@ -1,0 +1,6 @@
+interface:
+  display_name: "DeepSeek Harness"
+  short_description: "Version-agnostic DeepSeek guardrails, reasoning_content tool-loop rules, and adapter config"
+  default_prompt: "Apply $deepseek-harness: route fast vs reasoning, offload math/parsing, and hard-stop on verified output."
+policy:
+  allow_implicit_invocation: true
