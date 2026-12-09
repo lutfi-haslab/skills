@@ -11,6 +11,7 @@ SKILLS=(
   design
   deslop
   handoff
+  harness-optimizer
   idds
   interrogate
   kanban

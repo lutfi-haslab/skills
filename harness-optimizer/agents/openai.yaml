@@ -1,0 +1,6 @@
+interface:
+  display_name: "Harness Optimizer"
+  short_description: "Thin execution harness and anti-overthinking skill patterns for DeepSeek, GLM, and Gemini"
+  default_prompt: "Use $harness-optimizer to configure DeepSeek/GLM routing, loop guards, and anti-overthinking skills."
+policy:
+  allow_implicit_invocation: false
