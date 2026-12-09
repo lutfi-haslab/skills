@@ -8,7 +8,7 @@ description: "Use on DeepSeek models to execute tasks fast and directly—elimin
 Act immediately. Verify once. Emit the answer and stop.
 
 ## 1. Zero-Waste Execution SOP
-1. **No planning theater:** For direct tasks (≤ 3 files), skip task lists and multi-step plans—start with the first tool call immediately.
+1. **No planning theater:** For direct tasks (≤ 3 files), skip task lists and multi-step plans—start with the first tool call immediately. Do NOT invoke any todo/task-list tool (e.g., `update_tasks` / `TodoWrite` / `update_steps`) on single-turn or ≤ 3-file tasks.
 2. **1-shot target resolution:** Locate the target in 1 scoped call (`rg` or `glob`).
    - Trust `0 matches` as final truth. NEVER follow an empty search with `find`, `ls`, or broad `grep`.
    - If the target already matches the requested state, run the required check once and finish—do not hunt for other copies outside the target path.

@@ -8,7 +8,7 @@ description: "Use on Zhipu GLM models to execute tasks fast and directly—stops
 Be surgical. Never expand scope, never re-search empty results, and output the verified answer immediately.
 
 ## 1. Zero-Waste Execution SOP
-1. **Direct action (no task-planner overhead):** For straightforward tasks (≤ 3 files), do NOT create task lists or outlines—execute immediately.
+1. **Direct action (no task-planner overhead):** For straightforward tasks (≤ 3 files), do NOT create task lists or outlines—execute immediately. Do NOT invoke any todo/task-list tool (e.g., `update_tasks` / `TodoWrite` / `update_steps`) on single-turn or ≤ 3-file tasks.
 2. **Single-pass file lookup:** Find the target with 1 scoped search (`glob` or `rg`).
    - **Trust negative results:** If a scoped search returns `0 matches`, accept it as final. NEVER cascade into `find`, `ls`, or full-workspace `grep` to "be sure."
    - **Already-satisfied short-circuit:** If the located file already has the requested value/state, run the requested validation once and stop. Do not search outside the active path for duplicate files unless explicitly instructed.
