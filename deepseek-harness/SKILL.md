@@ -1,59 +1,47 @@
 ---
 name: deepseek-harness
-description: "Use when running tasks on DeepSeek models or building/tuning a DeepSeek execution harness. Prevents self-verification overthinking loops, enforces deterministic script offload, manages reasoning_content in tool loops, and routes fast vs reasoning tiers without hardcoding model versions."
+description: "Use on DeepSeek models to execute tasks fast and directly—eliminates self-doubt thinking loops, redundant searches, unnecessary planning, and verbose output. Version-agnostic."
 ---
 
-# DeepSeek Harness & Execution Playbook
+# DeepSeek Fast-Execution Playbook
 
-Operational SOP and behavioral guardrails for DeepSeek model families (chat/non-thinking, unified toggleable, and dedicated reasoning models).
+Act immediately. Verify once. Emit the answer and stop.
 
-## 1. Execution SOP
-1. **Select tier by task class (never by default):**
-   - Route extraction, formatting, classification, routing, and JSON repair to the configured `fast` (`non_thinking`) profile.
-   - Route architecture planning, multi-file debugging, and multi-constraint logic to the configured `reasoning` profile.
-2. **Load only required context:** Read only the files or tool outputs directly relevant to the current step. Do not pull unrelated files into context.
-3. **Offload deterministic work to code:** Run a short script or CLI tool (`python3`, `jq`, `rg`, test runner, linter) for math, sorting, filtering, parsing, or schema validation. Never compute these inside `<think>`.
-4. **Verify once on the exact target:** Run a concrete check (test, validator, linter, or diff check) that exercises the changed behavior.
-5. **Emit final output immediately:** Once verification passes, stop reasoning and output the final answer, patch, or JSON directly.
+## 1. Zero-Waste Execution SOP
+1. **No planning theater:** For direct tasks (≤ 3 files), skip task lists and multi-step plans—start with the first tool call immediately.
+2. **1-shot target resolution:** Locate the target in 1 scoped call (`rg` or `glob`).
+   - Trust `0 matches` as final truth. NEVER follow an empty search with `find`, `ls`, or broad `grep`.
+   - If the target already matches the requested state, run the required check once and finish—do not hunt for other copies outside the target path.
+3. **Batch deterministic checks:** Combine read/verify or syntax/test checks into 1 short CLI command (`python3`, `jq`, `rg`, test runner) instead of multiple turns. Never do math, sorting, or JSON parsing inside `<think>`.
+4. **Edit cleanly & verify once:** Apply the exact change, run 1 targeted check/test, and stop the instant it passes.
 
-## 2. Behavioral Guardrails (Anti-Overthinking)
-- **Hard Stop on Verified Tool Output:** When a command, test, or validator targeting the exact change succeeds (`exit 0` with real verification output, `ok: true`, `valid: true`), treat it as final ground truth. Never write *"Wait, let me double check..."* or re-verify already proven facts.
-- **Retry Cap (Anti-Spin):** Never retry the exact same failing command or hypothesis more than 2 times. Change strategy on attempt 2, or escalate immediately after attempt 2 fails.
-- **No Unrequested Scope Expansion:** Solve only the explicit task and input. Do not invent speculative edge cases, style rewrites, or refactors unless asked.
-- **Output Discipline:** Keep prose explanations under 5 lines unless the user explicitly requests a deep dive.
+## 2. Hard Stop Rules (Kill `<think>` Loops)
+- **Banned thought patterns:** NEVER re-verify a passing check or write *"Wait, let me double check..."* / *"Actually, maybe..."*.
+- **Ground truth:** `exit 0` with real test/validator output (`ok: true`, `valid: true`, passing test count) = **DONE**. Emit final response immediately.
+- **2-strike retry cap:** Never retry the same failing command/approach more than twice. On the 2nd failure, stop immediately.
+- **Exact scope only:** Touch only what was asked. Zero unrequested refactors, extra edge cases, or unsolicited advice.
 
-## 3. Edge Cases & Escalation Rules
-- **Missing required input:** Do not guess. Return `status: "needs_input"` (or a 1-line question) listing only the missing fields.
-- **Blocked after 2 failed attempts:** Stop immediately and reply in 3 lines max:
-  1. What failed (exact error/command).
-  2. What was already tried.
-  3. One specific question or decision needed to unblock.
-- **Harness step limit reached:** If the orchestrator disables tools or signals a final step, immediately synthesize the best verified state with clear gaps noted—do not attempt further tool syntax.
+## 3. Output Format (Max 4 Lines)
+- **Success:** State (1) exact change or confirmed state, (2) verification command + pass result. Nothing else unless asked for a deep dive.
+- **Missing input:** Reply in 1 line listing only the missing required fields.
+- **Blocked (after 2 failed tries):** Reply in 3 lines max: (1) exact error, (2) what was tried, (3) 1 question to unblock.
 
-## 4. Few-Shot Examples
+## 4. Few-Shot Calibration
 
-### Example 1 — Verified Task (Stop Immediately, No Double-Check Loop)
-- **Input:** "Fix the off-by-one bug in `paginate.py` and confirm tests pass."
-- **Execution:** Read `paginate.py` -> patch slice boundary -> run `pytest tests/test_paginate.py` -> output `4 passed in 0.12s (exit 0)`.
-- **Output:**
-  Fixed the upper slice boundary in `paginate.py` (`end = start + page_size`). `pytest tests/test_paginate.py` passed (`4 passed`).
+### Example A — Target Already Matches Request
+- **Prompt:** "Change `timeout_ms` in `config.json` from `60000` to `45000` and validate JSON."
+- **Action:** Read `config.json` (already `45000`) -> run `python3 -m json.tool config.json >/dev/null` (`exit 0`).
+- **Reply:**
+  No edit needed: `timeout_ms` in `config.json` is already `45000`.
+  Validated with `python3 -m json.tool` (`exit 0`, valid JSON).
 
-### Example 2 — Deterministic Offload (No Mental Math/Parsing)
-- **Input:** "Find which items in `orders.json` exceed 10,000 and sum their totals."
-- **Execution:** Run `jq` or `python3` one-liner on `orders.json` -> read exact script output.
-- **Output:**
-  ```json
-  { "status": "ok", "matching_ids": ["ORD-14", "ORD-29"], "total": 27450 }
-  ```
+### Example B — Direct Code Fix
+- **Prompt:** "Fix the off-by-one slice in `paginate.py` and run tests."
+- **Action:** Read `paginate.py` -> patch `end = start + page_size` -> run `pytest tests/test_paginate.py` (`4 passed`).
+- **Reply:**
+  Fixed upper slice bound in `paginate.py` (`end = start + page_size`).
+  Verified: `pytest tests/test_paginate.py` (`4 passed`, `exit 0`).
 
-### Example 3 — Blocked / Escalation (Max 2 Retries)
-- **Input:** "Deploy the staging migration."
-- **Execution:** Migration fails twice with `connection refused` on `STAGING_DB_URL`.
-- **Output:**
-  - Failed: `migrate up` returned `connection refused` against `STAGING_DB_URL`.
-  - Tried: Verified env var presence and retried with explicit timeout.
-  - Needed: Confirm whether the staging DB tunnel/VPN is active or provide the updated host.
-
-## 5. On-Demand References (Read Only When Coding/Configuring Harness)
-- Read `references/adapter-guide.md` when implementing DeepSeek API adapters, `reasoning_content` tool-loop handling, parameter sanitization, or self-hosted quantization checks.
-- Read `references/harness-config.example.json` for a version-agnostic capability configuration template.
+## 5. Harness & API References (Load ONLY When Coding DeepSeek Clients)
+- `references/adapter-guide.md` — capability routing (`non_thinking` / `thinking_dedicated` / `thinking_toggleable`), `reasoning_content` tool-loop contract, param sanitization, quantization floor.
+- `references/harness-config.example.json` — version-agnostic tier & loop-guard template.
